@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffd1ff,#ffc3a0);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.card{
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+border-radius:20px;
+padding:25px;
+text-align:center;
+color:white;
+box-shadow:0 0 25px rgba(0,0,0,0.2);
+}
+
+h1{
+font-size:28px;
+margin-bottom:10px;
+}
+
+#text{
+min-height:120px;
+font-size:18px;
+line-height:1.6;
+margin-top:10px;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+background:white;
+color:#ff4d6d;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+color:white;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎻 Violin Music -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_d0a0c5b2c2.mp3?filename=soft-piano-ambient-110397.mp3" type="audio/mp3">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+<h1>❤️ For You</h1>
+
+<div id="text"></div>
+
+<button onclick="forgive()">Will You Forgive Me? ❤️</button>
+<button onclick="angry()">Still Angry 💔</button>
+
+</div>
+
+<script>
+
+const msg = [
+"Yaar...",
+"Main bas pareshan tha...",
+"Isliye tujhse baat karna chahta tha.",
+"Jab laga tum door ja rahi ho...",
+"Mujhe sach me bura laga.",
+"",
+"Shayad maine kuch galat kar diya...",
+"Sorry ❤️",
+"",
+"Maine website bana ke bas ye batana chaha...",
+"Ki tum mere liye important ho 🥺",
+"",
+"Please mujhse door mat jao...",
+"",
+"Aur haan...",
+"Tumhari aankhen bahut khoobsurat hain ❤️"
+];
+
+let i=0, j=0;
+function type(){
+if(i < msg.length){
+if(j < msg[i].length){
+document.getElementById("text").innerHTML += msg[i].charAt(j);
+j++;
+setTimeout(type,50);
+}else{
+document.getElementById("text").innerHTML += "<br>";
+i++; j=0;
+setTimeout(type,400);
+}
+}
+}
+type();
+
+function forgive(){
+document.body.innerHTML = "<h1 style='color:white;text-align:center'>Thank You ❤️</h1>";
+startFireworks();
+}
+
+function angry(){
+alert("I will wait... ❤️");
+}
+
+// hearts
+for(let i=0;i<40;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+h.style.animationDuration=(4+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+
+// fireworks simple
+let c=document.getElementById("fireworks");
+let ctx=c.getContext("2d");
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+
+function startFireworks(){
+setInterval(()=>{
+let x=Math.random()*c.width;
+let y=Math.random()*c.height/2;
+for(let i=0;i<20;i++){
+ctx.fillStyle="white";
+ctx.fillRect(x+Math.random()*20,y+Math.random()*20,2,2);
+}
+},200);
+}
+</script>
+
+</body>
+</html>
